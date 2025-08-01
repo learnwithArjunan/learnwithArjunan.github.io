@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRide - Sustainable Carpooling for a Greener Future</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern Green Theme */
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #dcfce7;
+            --secondary: #4ade80;
+            --accent: #22c55e;
+            --text-dark: #166534;
+            --text-light: #f0fdf4;
+            --background: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            box-shadow: 0 4px 12px var(--shadow);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(74, 222, 128, 0.3);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+        
+        /* Search Container */
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .search-form {
+            display: flex;
+            background: var(--background);
+            border-radius: 16px;
+            padding: 8px;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .search-field {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 0 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-field:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-field i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .search-field input,
+        .search-field select {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 15px;
+            color: #333;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .search-field input::placeholder {
+            color: #888;
+            font-weight: 400;
+        }
+        
+        .search-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(74, 222, 128, 0.4);
+            background: linear-gradient(135deg, var(--accent), var(--primary-dark));
+        }
+        
+        /* Header Navigation */
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            justify-content: center;
+            background: var(--primary-light);
+            transition: all 0.3s ease;
+        }
+        
+        .user-profile:hover {
+            background: var(--primary);
+        }
+        
+        .user-profile:hover i {
+            color: white;
+        }
+        
+        .user-profile i {
+            font-size: 20px;
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #f0fdf4 100%);
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='%2316a34a' fill-opacity='0.05' d='M11,18 C13.386949,18 15.6761465,18.4824867 17.7573773,19.362894 C18.4341951,19.6572031 18.9563605,20.1734273 19.2412572,20.812084 C19.5261539,21.4507408 19.5542427,22.1684663 19.3206655,22.8268128 C19.0870883,23.4851592 18.6095365,24.0397165 17.9807772,24.3808594 C17.3520178,24.7220022 16.6180855,24.8266237 15.9203145,24.674749 C14.1253552,24.2625765 12.5462325,23.3707394 11.3333333,22.1111111 L11,18 Z M50,25 C52.386949,25 54.6761465,25.4824867 56.7573773,26.362894 C57.4341951,26.6572031 57.9563605,27.1734273 58.2412572,27.812084 C58.5261539,28.4507408 58.5542427,29.1684663 58.3206655,29.8268128 C58.0870883,30.4851592 57.6095365,31.0397165 56.9807772,31.3808594 C56.3520178,31.7220022 55.6180855,31.8266237 54.9203145,31.674749 C53.1253552,31.2625765 51.5462325,30.3707394 50.3333333,29.1111111 L50,25 Z M7,31 C9.386949,31 11.6761465,31.4824867 13.7573773,32.362894 C14.4341951,32.6572031 14.9563605,33.1734273 15.2412572,33.812084 C15.5261539,34.4507408 15.5542427,35.1684663 15.3206655,35.8268128 C15.0870883,36.4851592 14.6095365,37.0397165 13.9807772,37.3808594 C13.3520178,37.7220022 12.6180855,37.8266237 11.9203145,37.674749 C10.1253552,37.2625765 8.5462325,36.3707394 7.33333333,35.1111111 L7,31 Z M30,42 C32.386949,42 34.6761465,42.4824867 36.7573773,43.362894 C37.4341951,43.6572031 37.9563605,44.1734273 38.2412572,44.812084 C38.5261539,45.4507408 38.5542427,46.1684663 38.3206655,46.8268128 C38.0870883,47.4851592 37.6095365,48.0397165 36.9807772,48.3808594 C36.3520178,48.7220022 35.6180855,48.8266237 34.9203145,48.674749 C33.1253552,48.2625765 31.5462325,47.3707394 30.3333333,46.1111111 L30,42 Z'/%3E%3C/svg%3E");
+            background-size: 100px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(22, 163, 74, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+        
+        /* Road Animation */
+        .road-animation {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInRight 1s ease;
+        }
+        
+        .road {
+            position: absolute;
+            bottom: 50px;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(90deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .road::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                #fff 0px,
+                #fff 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            transform: translateY(-50%);
+            animation: moveStripes 1s linear infinite;
+        }
+        
+        .car {
+            position: absolute;
+            bottom: 80px;
+            width: 80px;
+            height: 40px;
+            animation: drive 8s infinite linear, bounce 1s infinite ease-in-out;
+        }
+        
+        .car-1 {
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .car-2 {
+            left: -100px;
+            animation-delay: 2.5s;
+        }
+        
+        .car-3 {
+            left: -100px;
+            animation-delay: 5s;
+        }
+        
+        .car-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 20px 20px 8px 8px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .car-window {
+            position: absolute;
+            top: 8px;
+            left: 15px;
+            right: 15px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 6px;
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: var(--card-bg);
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(22, 163, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(74, 222, 128, 0.2);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 6px 12px rgba(74, 222, 128, 0.3);
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Safety Section */
+        .safety-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .safety-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .safety-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .safety-visual {
+            animation: fadeInLeft 1s ease;
+        }
+        
+        .safety-illustration {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .detective {
+            position: relative;
+            width: 120px;
+            height: 200px;
+        }
+        
+        .detective-body {
+            width: 80px;
+            height: 120px;
+            background: #2c3e50;
+            border-radius: 40px 40px 20px 20px;
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+        }
+        
+        .detective-head {
+            width: 60px;
+            height: 60px;
+            background: #f39c12;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 30px;
+        }
+        
+        .magnifying-glass {
+            width: 40px;
+            height: 40px;
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            right: 0;
+            transform: rotate(-15deg);
+            animation: pulse 2s infinite;
+        }
+        
+        .magnifying-glass::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            width: 20px;
+            height: 4px;
+            background: white;
+            transform: rotate(45deg);
+        }
+        
+        .profiles-grid {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .profile {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ecf0f1;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .verification-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .warning-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .safety-text {
+            animation: fadeInRight 1s ease;
+        }
+        
+        .safety-text h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .safety-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 222, 128, 0.4);
+            background: linear-gradient(135deg, var(--accent), var(--primary-dark));
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .cta-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .cta-text {
+            animation: fadeInLeft 1s ease;
+        }
+        
+        .cta-text h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .cta-text p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+        
+        .cta-visual {
+            animation: fadeInRight 1s ease;
+        }
+        
+        .car-illustration {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .car-interior {
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            border-radius: 60px 60px 20px 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .passenger {
+            width: 30px;
+            height: 30px;
+            background: #ecf0f1;
+            border-radius: 50%;
+            position: relative;
+            animation: headbob 3s infinite ease-in-out;
+        }
+        
+        .passenger::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 50%;
+        }
+        
+        .passenger-1 { animation-delay: 0s; }
+        .passenger-2 { animation-delay: 0.5s; }
+        .passenger-3 { animation-delay: 1s; }
+        
+        .driver {
+            width: 35px;
+            height: 35px;
+            background: #f39c12;
+            border-radius: 50%;
+            position: relative;
+            animation: headbob 3s infinite ease-in-out;
+            animation-delay: 0.2s;
+        }
+        
+        .driver::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 25px;
+            background: #f39c12;
+            border-radius: 50%;
+        }
+        
+        .steering-wheel {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+        }
+        
+        /* Help Section */
+        .help-section {
+            padding: 100px 0;
+            background: var(--background);
+            position: relative;
+        }
+        
+        .help-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .help-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+        
+        .help-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .help-column {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .help-item {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(22, 163, 74, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .help-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        .help-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(74, 222, 128, 0.15);
+        }
+        
+        .help-item h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .help-item h3 i {
+            color: var(--primary);
+            font-size: 22px;
+            width: 30px;
+        }
+        
+        .help-item p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .read-more:hover {
+            color: var(--primary-dark);
+        }
+        
+        .help-cta {
+            text-align: center;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--card-bg);
+            padding: 80px 0 20px;
+            border-top: 1px solid rgba(22, 163, 74, 0.1);
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-column ul li a i {
+            font-size: 14px;
+            width: 20px;
+            color: var(--primary);
+        }
+        
+        .footer-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            margin-top: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary-dark);
+        }
+        
+        .language-selector {
+            margin-bottom: 20px;
+        }
+        
+        .language-btn {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .language-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .social-link {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(74, 222, 128, 0.3);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(74, 222, 128, 0.4);
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(22, 163, 74, 0.1);
+        }
+        
+        .footer-bottom-left a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-bottom-left a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .footer-logo i {
+            color: var(--primary);
+        }
+        
+        /* Animations */
+        @keyframes drive {
+            0% { transform: translateX(0); left: -100px; }
+            100% { transform: translateX(calc(100vw + 100px)); left: 0; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { bottom: 80px; }
+            50% { bottom: 85px; }
+        }
+        
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 0; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(-15deg) scale(1.1); }
+            100% { transform: rotate(-15deg) scale(1); }
+        }
+        
+        @keyframes headbob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .safety-content,
+            .cta-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            
+            .help-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-visual {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 15px;
+            }
+            
+            .main-content {
+                margin-top: 160px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .safety-text h2,
+            .cta-text h2,
+            .help-title {
+                font-size: 28px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-section {
+                padding: 120px 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .help-item {
+                padding: 25px;
+            }
+            
+            .nav-link span {
+                display: none;
+            }
+        }
+        
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 18px rgba(74, 222, 128, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header with Search -->
+    <header class="fixed-header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="logo-text">EcoRide</span>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-form">
+                    <div class="search-field">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" placeholder="Leaving from" id="from-input">
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" placeholder="Going to" id="to-input">
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="date-input">
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-user"></i>
+                        <select id="passengers-input">
+                            <option value="1">1 passenger</option>
+                            <option value="2">2 passengers</option>
+                            <option value="3">3 passengers</option>
+                            <option value="4">4 passengers</option>
+                        </select>
+                    </div>
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+
+            <nav class="header-nav">
+                <a href="#" class="nav-link" id="search-toggle">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-plus"></i>
+                    <span>Offer a ride</span>
+                </a>
+                <div class="user-profile" id="profile-toggle">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Sustainable rides that help save the planet</h1>
+                    <p class="hero-subtitle">Join millions of eco-conscious travelers who choose EcoRide to reduce carbon emissions and make a positive impact on the environment.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">2M+</span>
+                            <span class="stat-label">Eco travelers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Cities covered</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">CO₂ tons saved</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="road-animation">
+                        <div class="road"></div>
+                        <div class="car car-1">
+                            <div class="car-body"></div>
+                            <div class="car-window"></div>
+                        </div>
+                        <div class="car car-2">
+                            <div class="car-body"></div>
+                            <div class="car-window"></div>
+                        </div>
+                        <div class="car car-3">
+                            <div class="car-body"></div>
+                            <div class="car-window"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose EcoRide</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Reduce your carbon footprint</h3>
+                        <p>Every shared ride helps reduce CO₂ emissions. Join our community of eco-conscious travelers making a positive environmental impact.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Trust who you travel with</h3>
+                        <p>We verify all our members and partners. Check reviews, profiles, and IDs so you know who you're traveling with.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Book in minutes</h3>
+                        <p>Our simple app powered by great technology lets you book a ride close to you in just minutes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Section -->
+        <section class="safety-section">
+            <div class="container">
+                <div class="safety-content">
+                    <div class="safety-visual">
+                        <div class="safety-illustration">
+                            <div class="detective">
+                                <div class="detective-body"></div>
+                                <div class="detective-head"></div>
+                                <div class="magnifying-glass"></div>
+                            </div>
+                            <div class="profiles-grid">
+                                <div class="profile verified">
+                                    <div class="profile-avatar"></div>
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="profile verified">
+                                    <div class="profile-avatar"></div>
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="profile verified">
+                                    <div class="profile-avatar"></div>
+                                    <div class="verification-badge">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="profile warning">
+                                    <div class="profile-avatar"></div>
+                                    <div class="warning-badge">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="safety-text">
+                        <h2>Help us keep you safe from scams</h2>
+                        <p>At EcoRide, we're working hard to make our platform as secure as it can be. But when scams do happen, we want you to know exactly how to avoid and report them.</p>
+                        <button class="btn-secondary">
+                            <i class="fas fa-shield-alt"></i>
+                            Learn more
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <div class="cta-text">
+                        <h2>Driving in your car soon?</h2>
+                        <p>Share your ride and help reduce carbon emissions while earning money.</p>
+                        <button class="btn-primary">
+                            <i class="fas fa-car"></i>
+                            Offer a ride
+                        </button>
+                    </div>
+                    <div class="cta-visual">
+                        <div class="car-illustration">
+                            <div class="car-interior">
+                                <div class="passenger passenger-1"></div>
+                                <div class="passenger passenger-2"></div>
+                                <div class="passenger passenger-3"></div>
+                                <div class="driver"></div>
+                                <div class="steering-wheel"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section class="help-section">
+            <div class="container">
+                <h2 class="help-title">EcoRide Help Centre</h2>
+                <div class="help-grid">
+                    <div class="help-column">
+                        <div class="help-item">
+                            <h3><i class="fas fa-book-open"></i> How do I book a ride?</h3>
+                            <p>Search for your destination, choose your date, and pick the perfect ride from available options.</p>
+                            <a href="#" class="read-more">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="help-item">
+                            <h3><i class="fas fa-times-circle"></i> How do I cancel my ride?</h3>
+                            <p>Go to 'Your rides' section and cancel anytime. The sooner you cancel, the better for everyone.</p>
+                            <a href="#" class="read-more">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="help-item">
+                            <h3><i class="fas fa-dollar-sign"></i> How much does a ride cost?</h3>
+                            <p>Costs vary based on distance, time, demand, and driver's pricing. You'll see the exact price before booking.</p>
+                            <a href="#" class="read-more">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="help-column">
+                        <div class="help-item">
+                            <h3><i class="fas fa-car"></i> How do I offer a ride?</h3>
+                            <p>Set your departure and arrival points, choose date and time, and specify number of passengers needed.</p>
+                            <a href="#" class="read-more">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="help-item">
+                            <h3><i class="fas fa-leaf"></i> What are the environmental benefits of carpooling?</h3>
+                            <p>Carpooling reduces CO₂ emissions, decreases traffic congestion, and helps create a more sustainable future for everyone!</p>
+                            <a href="#" class="read-more">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="help-item">
+                            <h3><i class="fas fa-play-circle"></i> How do I start carpooling?</h3>
+                            <p>Sign up for an account, provide your basic details, and you're ready to book your first ride.</p>
+                            <a href="#" class="read-more">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="help-cta">
+                    <button class="btn-primary">
+                        <i class="fas fa-question-circle"></i>
+                        Read our Help Centre
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Top carpool routes</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-route"></i> New York → Boston</a></li>
+                        <li><a href="#"><i class="fas fa-route"></i> Los Angeles → San Francisco</a></li>
+                        <li><a href="#"><i class="fas fa-route"></i> Chicago → Detroit</a></li>
+                        <li><a href="#"><i class="fas fa-route"></i> Miami → Orlando</a></li>
+                        <li><a href="#"><i class="fas fa-route"></i> Seattle → Portland</a></li>
+                    </ul>
+                    <a href="#" class="footer-link"><i class="fas fa-map"></i> All carpool routes</a>
+                    <a href="#" class="footer-link"><i class="fas fa-map-marker-alt"></i> All carpool destinations</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#" id="footer-search-toggle">
+                            <i class="fas fa-search"></i> Search
+                        </a></li>
+                        <li><a href="#">
+                            <i class="fas fa-plus"></i> Offer a ride
+                        </a></li>
+                        <li><a href="#" id="footer-profile-toggle">
+                            <i class="fas fa-user-circle"></i> Login / Sign up
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <div class="language-selector">
+                        <button class="language-btn">
+                            <i class="fas fa-globe"></i>
+                            Language - English (US)
+                        </button>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <a href="#"><i class="fas fa-file-contract"></i> Terms and Conditions</a>
+                </div>
+                <div class="footer-bottom-right">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>EcoRide, 2025 ©</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date-input').value = today;
+            
+            // Scroll to top functionality
+            const scrollBtn = document.querySelector('.scroll-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollBtn.classList.add('visible');
+                } else {
+                    scrollBtn.classList.remove('visible');
+                }
+            });
+            
+            scrollBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Search functionality
+            const searchBtn = document.querySelector('.search-btn');
+            const fromInput = document.getElementById('from-input');
+            const toInput = document.getElementById('to-input');
+            
+            searchBtn.addEventListener('click', function() {
+                if (!fromInput.value || !toInput.value) {
+                    showNotification('Please enter both departure and destination locations', 'error');
+                } else {
+                    showNotification('Searching for eco-friendly rides...', 'info');
+                    
+                    // Simulate search process
+                    setTimeout(() => {
+                        showNotification('Found 12 eco-friendly rides matching your criteria!', 'success');
+                    }, 2000);
+                }
+            });
+            
+            // Notification system
+            function showNotification(message, type = 'info') {
+                // Remove existing notifications
+                const existingNotifications = document.querySelectorAll('.notification');
+                existingNotifications.forEach(notification => notification.remove());
+                
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <span class="notification-message">${message}</span>
+                        <button class="notification-close">&times;</button>
+                    </div>
+                `;
+                
+                // Add styles
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 120px;
+                    right: 20px;
+                    background: ${type === 'error' ? '#e74c3c' : type === 'success' ? '#27ae60' : '#3498db'};
+                    color: white;
+                    padding: 16px 20px;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                    z-index: 10000;
+                    max-width: 400px;
+                    animation: slideInRight 0.3s ease;
+                    font-family: 'Inter', sans-serif;
+                    font-weight: 500;
+                `;
+                
+                // Add animation styles
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    .notification-content {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 12px;
+                    }
+                    .notification-close {
+                        background: none;
+                        border: none;
+                        color: white;
+                        font-size: 18px;
+                        cursor: pointer;
+                        padding: 0;
+                        width: 20px;
+                        height: 20px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    .notification-close:hover { opacity: 0.8; }
+                `;
+                document.head.appendChild(style);
+                
+                // Add to page
+                document.body.appendChild(notification);
+                
+                // Close button functionality
+                const closeBtn = notification.querySelector('.notification-close');
+                closeBtn.addEventListener('click', () => {
+                    notification.remove();
+                });
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.style.animation = 'slideOutRight 0.3s ease';
+                        setTimeout(() => notification.remove(), 300);
+                    }
+                }, 5000);
+            }
+            
+            // Add slideOutRight animation
+            const slideOutStyle = document.createElement('style');
+            slideOutStyle.textContent = `
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(slideOutStyle);
+        });
+    </script>
+</body>
+</html>
